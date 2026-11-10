@@ -54,14 +54,15 @@ successful acceptance as proof that all recovered bits are correct.
 | Protocol S | Does positional search recover cropped correspondence? | Test 600; fixed embedding; raster, fixed-phase tiles, blind search, and alignment oracle |
 | Protocol E | Does stable insertion improve recovery, and does learned pooling add a gain? | Training 200, validation 200, calibration 600, test 600; insertion and decoder controls |
 | Follow-up A | Which strengths meet the mean-quality comparison rule? | Quality-only selection on 200 validation sources |
-| Diagnostic B | Does reading recorded insertion indices change recovery? | Existing test 600; same true alignment; privileged, not blind |
+| Diagnostic B | Does reading recorded insertion indices change recovery? | Protocol E test 600; same true alignment; privileged, not blind |
 | H-Q | Does the fixed mean-quality comparison retain a positive recovery difference? | 848 previously unused sources; fixed E1/E2 strengths 36/16 |
 
 We analyze these panels separately rather than pooling source counts or
-inferential claims. We formulated H-Q after examining the original results and
-fixed its new-source protocol before observing its outcomes.
+inferential claims. We specified H-Q after examining the Protocol E results; it
+was not preregistered for that experiment. We fixed its protocol on unused
+sources before observing any confirmation outcome.
 
-The original E comparison uses step 36 and a constrained gap of 2. Its retained
+The Protocol E comparison uses step 36 and a constrained gap of 2. Its retained
 areas are 1.0, 0.8, 0.5, and 0.25, with 0.8/0.5 primary. In H-Q, we compare
 E1D0 and E2D0 with a separate blind search for each method at areas 0.8/0.5.
 
@@ -70,11 +71,12 @@ E1D0 and E2D0 with a separate blind search for each method at areas 0.8/0.5.
 | Evaluation | Result | Interpretation |
 |---|---|---|
 | S, test 600 | Blind search 56.9167% vs raster 0% | H1/H2 PASS; H3 INCONCLUSIVE |
-| E, test 600 | E2D0 1191/1200 (99.25%); E2D3 1184/1200 (98.6667%) | No additional learned-decoder advantage; original formal E verdicts WITHHELD |
+| E, test 600 | E2D0 1191/1200 (99.25%); E2D3 1184/1200 (98.6667%) | No additional learned-decoder advantage; formal E verdicts WITHHELD |
 | A, validation 200 | E1 step 36: 214/400; E2 step 16: 396/400 | Development, not independent confirmation |
-| B, existing test 600 | E1 oracle max/written index: 728/1196 of 1200 | Same true alignment; not blind recovery |
+| B, E test 600 | E1 oracle max/written index: 728/1196 of 1200 | Same true alignment; not blind recovery |
 
-In Protocol E, we reduced the mean selected-coefficient change rate from
+In Protocol E, we reduced the mean coefficient-index reselection rate, the
+fraction of blocks whose selected coefficient index changes after storage, from
 **46.789209% to 0.037376%**. The strong hard-decoding result and the absence of an
 incremental D3 advantage support a scoped embedding-stability interpretation,
 not general learned-decoder superiority. We also observed a distortion cost
@@ -85,7 +87,7 @@ at equal quantization steps, motivating the separate quality-controlled comparis
 *Paper Figure 3 - Retained-area sensitivity, reproduced directly from the
 manuscript. Panel (a) compares embedding rules with D0; panel (b) compares
 pooling controls on E2 observations using an expanded, nonzero-baseline vertical
-axis. These are original Protocol E results on 600 sources, not H-Q measurements;
+axis. These are Protocol E test-panel results on 600 sources, not H-Q measurements;
 neither panel shows inferential intervals.*
 
 ## 4. Quality-controlled confirmation
@@ -93,8 +95,8 @@ neither panel shows inferential intervals.*
 We selected E1/E2 strengths of 36/16 using validation quality alone, before
 measuring recovery at that pair. We then evaluated the fixed comparison on
 **848 previously unused sources: 424 photographs and 424 generated images**.
-The existing H-Q confirmation was performed on **CPU**; its original code,
-results, and recorded environment remain unchanged.
+We performed the H-Q confirmation on **CPU**; the released code, results, and
+recorded environment correspond to that run.
 
 | H-Q method | Strength | Mean PSNR (dB) | Mean SSIM | Blind exact recovery |
 |---|---|---|---|---|
@@ -121,14 +123,15 @@ results. A crop/method row is not an independent source.
 - We found support for insertion stability at the specified mean-quality
   point, not perceptual equivalence or superiority at all strengths.
 - We did not establish an incremental learned-decoder advantage.
-- The original S/E panels are not fresh external validation. H-Q uses
-  previously unused sources from the same dataset collections, not a new
-  generator or external domain.
+- Protocol S uses an internal split, and we examined its source images during
+  exploratory development. Neither the S nor the E panel is independent
+  external validation. H-Q uses previously unused sources from the same dataset
+  collections, not a new generator or external domain.
 - The same-alignment insertion-index oracle helps diagnose selection
-  instability but does not replace the original blind-recovery results.
-- We withhold original E formal verdicts because we did not adopt positive
-  practical margins.
-- Zero constrained-method false accepts in the original E panel give an
+  instability but does not replace the blind-recovery results.
+- We withhold the formal Protocol E verdicts because we did not adopt
+  practical-effect margins.
+- Zero constrained-method false accepts in the Protocol E test panel give an
   adjusted upper bound of 1.085908%, **not** certification at 1%. H-Q adds no
   acceptance calibration or false-acceptance guarantee.
 
@@ -142,7 +145,7 @@ collections. No image generator is trained by this project.
 | Photographs and generated images | Official COCO val2017 and DiffusionDB identifiers; H-Q uses the pinned DiffusionDB part-000002 archive |
 | H-Q inputs | 848 source IDs, raw/prepared/pixel hashes, message assignments, and crop boxes |
 | H-Q outputs | 3392 decoding rows and 1696 quality measurements |
-| Original S/E | Stored calibration/test measurements, configurations, selections, and analyses |
+| Protocol S/E | Stored calibration/test measurements, configurations, selections, and analyses |
 | Follow-ups | Validation A quality/recovery records and diagnostic B oracle records |
 
 We excluded the 2000 historical working sources and nine ineligible or duplicate
