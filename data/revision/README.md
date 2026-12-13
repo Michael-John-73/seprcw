@@ -30,6 +30,18 @@ benchmark, and the JPEG, support, and perturbation summaries. Archived
 summaries retain their original script hashes. The release manifest identifies
 the portable copies of those scripts in this checkout.
 
+## Quantization at a lattice boundary
+
+Section III-B derives the coefficient-change bound in exact arithmetic. The
+reported runs use the released floating-point codec. With
+`a = u = 277`, `b = 1`, `delta = 36`, and `eta = 2`, the first admissible
+magnitude is 279. With floating-point inputs rounded to
+`a = u = 277.00000000000006` by the Haar transform, the same rule selects
+315. Both levels are on the bit-1 lattice and each satisfies the gap for
+its input. The gap diagnostic checks the stored-coefficient pipeline. Its
+half-unit cross-check recounts the two stability conditions from the same
+projections.
+
 ## Replay selected analyses
 
 All commands run from the checkout root. Generated records go to
