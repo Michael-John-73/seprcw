@@ -1,0 +1,11 @@
+{
+  "design": "Post hoc full image control",
+  "runner_sha256": "5e763ae8403fe1fbe30ea652b0964779d02eedd2ee4ea4f95955bdd8a2ccdf91",
+  "files": {
+    "codec.py": "1acc164f02490184f1f23cd911cfb13c4b09eb9403d79bf5ce011047be432568",
+    "legacy_codec.py": "6a02ce7202bf34377fb8e7a0bd6a5930263c492e1726bcff3d7175377843750d",
+    "compute.py": "2415cfa90d587329d8975caa5f9fd6edd9868a619a2ebe04c6047a977886c919"
+  },
+  "torch": "2.12.0+cpu",
+  "quality_sha256": "01c8e196053ab40907faf278cc833ada5befff48914cb1889a12bff305498144"
+}

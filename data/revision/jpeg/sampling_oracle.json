@@ -1,0 +1,699 @@
+{
+  "status": "Exploratory follow-up requested after observing the primary JPEG floor. The original 4:2:0 panel remains primary.",
+  "original_sample_hash": "06df388a026ff921dce60a0ff4df70c5996be3718acf594fe7827d59900b556f",
+  "settings": "E1 and E2 at delta 36, E2 eta 2. PNG round trip, original area 0.8 or 0.5 crop, then one JPEG pass at Q90 or Q70. Independent blind pilot search plus true tile coordinates and D0, no resizing after cropping.",
+  "versions": {
+    "python": "3.13.3",
+    "numpy": "2.4.6",
+    "PyWavelets": "1.8.0",
+    "opencv": "5.0.0",
+    "jpeg": "JPEG:                        build-libjpeg-turbo (ver 3.1.2-70)"
+  },
+  "SOF_verified_420": 1600,
+  "SOF_verified_444": 1600,
+  "frozen_blind_420_rechecks": 1600,
+  "frozen_mismatched_rows": 0,
+  "frozen_comparison": "Compare validity, ER, bit-error count, phase correctness, and both estimated offsets. Original predictions were not exported as individual bits.",
+  "scope": "Same 200 images, D0. True tile coordinates restore alignment only, with no stored coefficient indices. Phase is scored only on blind outputs. BER denominator is all fully decoded bits. No JPEG-only or reversed-order controls.",
+  "sha256": {
+    "summary.json": "8f76932ee882e467f867f6262e7fa61a42983e85d2737dc45adae8e462b2a755",
+    "paired.csv": "300fbb9b8cd8e4dfb410902759bdcbd4bbacde9f5686125180ac5d27dce3a4e6",
+    "check_jpeg.py": "d8be77281fe98f89f944d3d42a6cbaf36a8e268672c51ec3a2fc5799c62f9d67",
+    "check_sampling_oracle.py": "cce170d540d9521967d784e858bde8d9146945eb4dfaae09d5736892917ca578",
+    "sampling_oracle.csv": "893564bc6455b617ed97a4f6d413979866d6b8773685d372f74614fcaa282929"
+  },
+  "results": [
+    {
+      "sampling": "420",
+      "q": 90,
+      "method": "E1",
+      "area": 0.8,
+      "sources": 200,
+      "n": 200,
+      "blind_phase_correct": 34,
+      "oracle_only_exact": 0,
+      "blind_only_exact": 0,
+      "blind_phase_rate": 0.17,
+      "blind": {
+        "valid": 200,
+        "exact": 0,
+        "ER": 0.0,
+        "bit_errors": 4321,
+        "valid_bits": 9600,
+        "BER": 0.4501041666666667
+      },
+      "oracle": {
+        "valid": 200,
+        "exact": 0,
+        "ER": 0.0,
+        "bit_errors": 3850,
+        "valid_bits": 9600,
+        "BER": 0.4010416666666667
+      }
+    },
+    {
+      "sampling": "420",
+      "q": 90,
+      "method": "E1",
+      "area": 0.5,
+      "sources": 200,
+      "n": 200,
+      "blind_phase_correct": 15,
+      "oracle_only_exact": 0,
+      "blind_only_exact": 0,
+      "blind_phase_rate": 0.075,
+      "blind": {
+        "valid": 200,
+        "exact": 0,
+        "ER": 0.0,
+        "bit_errors": 4562,
+        "valid_bits": 9600,
+        "BER": 0.47520833333333334
+      },
+      "oracle": {
+        "valid": 200,
+        "exact": 0,
+        "ER": 0.0,
+        "bit_errors": 3927,
+        "valid_bits": 9600,
+        "BER": 0.4090625
+      }
+    },
+    {
+      "sampling": "420",
+      "q": 90,
+      "method": "E1",
+      "area": "pooled",
+      "sources": 200,
+      "n": 400,
+      "blind_phase_correct": 49,
+      "oracle_only_exact": 0,
+      "blind_only_exact": 0,
+      "blind_phase_rate": 0.1225,
+      "blind": {
+        "valid": 400,
+        "exact": 0,
+        "ER": 0.0,
+        "bit_errors": 8883,
+        "valid_bits": 19200,
+        "BER": 0.46265625
+      },
+      "oracle": {
+        "valid": 400,
+        "exact": 0,
+        "ER": 0.0,
+        "bit_errors": 7777,
+        "valid_bits": 19200,
+        "BER": 0.4050520833333333
+      }
+    },
+    {
+      "sampling": "420",
+      "q": 90,
+      "method": "E2",
+      "area": 0.8,
+      "sources": 200,
+      "n": 200,
+      "blind_phase_correct": 0,
+      "oracle_only_exact": 0,
+      "blind_only_exact": 0,
+      "blind_phase_rate": 0.0,
+      "blind": {
+        "valid": 200,
+        "exact": 0,
+        "ER": 0.0,
+        "bit_errors": 4851,
+        "valid_bits": 9600,
+        "BER": 0.5053125
+      },
+      "oracle": {
+        "valid": 200,
+        "exact": 0,
+        "ER": 0.0,
+        "bit_errors": 6428,
+        "valid_bits": 9600,
+        "BER": 0.6695833333333333
+      }
+    },
+    {
+      "sampling": "420",
+      "q": 90,
+      "method": "E2",
+      "area": 0.5,
+      "sources": 200,
+      "n": 200,
+      "blind_phase_correct": 0,
+      "oracle_only_exact": 0,
+      "blind_only_exact": 0,
+      "blind_phase_rate": 0.0,
+      "blind": {
+        "valid": 200,
+        "exact": 0,
+        "ER": 0.0,
+        "bit_errors": 4772,
+        "valid_bits": 9600,
+        "BER": 0.4970833333333333
+      },
+      "oracle": {
+        "valid": 200,
+        "exact": 0,
+        "ER": 0.0,
+        "bit_errors": 6330,
+        "valid_bits": 9600,
+        "BER": 0.659375
+      }
+    },
+    {
+      "sampling": "420",
+      "q": 90,
+      "method": "E2",
+      "area": "pooled",
+      "sources": 200,
+      "n": 400,
+      "blind_phase_correct": 0,
+      "oracle_only_exact": 0,
+      "blind_only_exact": 0,
+      "blind_phase_rate": 0.0,
+      "blind": {
+        "valid": 400,
+        "exact": 0,
+        "ER": 0.0,
+        "bit_errors": 9623,
+        "valid_bits": 19200,
+        "BER": 0.5011979166666667
+      },
+      "oracle": {
+        "valid": 400,
+        "exact": 0,
+        "ER": 0.0,
+        "bit_errors": 12758,
+        "valid_bits": 19200,
+        "BER": 0.6644791666666666
+      }
+    },
+    {
+      "sampling": "420",
+      "q": 70,
+      "method": "E1",
+      "area": 0.8,
+      "sources": 200,
+      "n": 200,
+      "blind_phase_correct": 4,
+      "oracle_only_exact": 0,
+      "blind_only_exact": 0,
+      "blind_phase_rate": 0.02,
+      "blind": {
+        "valid": 200,
+        "exact": 0,
+        "ER": 0.0,
+        "bit_errors": 4693,
+        "valid_bits": 9600,
+        "BER": 0.48885416666666665
+      },
+      "oracle": {
+        "valid": 200,
+        "exact": 0,
+        "ER": 0.0,
+        "bit_errors": 4245,
+        "valid_bits": 9600,
+        "BER": 0.4421875
+      }
+    },
+    {
+      "sampling": "420",
+      "q": 70,
+      "method": "E1",
+      "area": 0.5,
+      "sources": 200,
+      "n": 200,
+      "blind_phase_correct": 0,
+      "oracle_only_exact": 0,
+      "blind_only_exact": 0,
+      "blind_phase_rate": 0.0,
+      "blind": {
+        "valid": 200,
+        "exact": 0,
+        "ER": 0.0,
+        "bit_errors": 4728,
+        "valid_bits": 9600,
+        "BER": 0.4925
+      },
+      "oracle": {
+        "valid": 200,
+        "exact": 0,
+        "ER": 0.0,
+        "bit_errors": 4334,
+        "valid_bits": 9600,
+        "BER": 0.45145833333333335
+      }
+    },
+    {
+      "sampling": "420",
+      "q": 70,
+      "method": "E1",
+      "area": "pooled",
+      "sources": 200,
+      "n": 400,
+      "blind_phase_correct": 4,
+      "oracle_only_exact": 0,
+      "blind_only_exact": 0,
+      "blind_phase_rate": 0.01,
+      "blind": {
+        "valid": 400,
+        "exact": 0,
+        "ER": 0.0,
+        "bit_errors": 9421,
+        "valid_bits": 19200,
+        "BER": 0.4906770833333333
+      },
+      "oracle": {
+        "valid": 400,
+        "exact": 0,
+        "ER": 0.0,
+        "bit_errors": 8579,
+        "valid_bits": 19200,
+        "BER": 0.4468229166666667
+      }
+    },
+    {
+      "sampling": "420",
+      "q": 70,
+      "method": "E2",
+      "area": 0.8,
+      "sources": 200,
+      "n": 200,
+      "blind_phase_correct": 0,
+      "oracle_only_exact": 0,
+      "blind_only_exact": 0,
+      "blind_phase_rate": 0.0,
+      "blind": {
+        "valid": 200,
+        "exact": 0,
+        "ER": 0.0,
+        "bit_errors": 4785,
+        "valid_bits": 9600,
+        "BER": 0.4984375
+      },
+      "oracle": {
+        "valid": 200,
+        "exact": 0,
+        "ER": 0.0,
+        "bit_errors": 5581,
+        "valid_bits": 9600,
+        "BER": 0.5813541666666666
+      }
+    },
+    {
+      "sampling": "420",
+      "q": 70,
+      "method": "E2",
+      "area": 0.5,
+      "sources": 200,
+      "n": 200,
+      "blind_phase_correct": 0,
+      "oracle_only_exact": 0,
+      "blind_only_exact": 0,
+      "blind_phase_rate": 0.0,
+      "blind": {
+        "valid": 200,
+        "exact": 0,
+        "ER": 0.0,
+        "bit_errors": 4717,
+        "valid_bits": 9600,
+        "BER": 0.49135416666666665
+      },
+      "oracle": {
+        "valid": 200,
+        "exact": 0,
+        "ER": 0.0,
+        "bit_errors": 5574,
+        "valid_bits": 9600,
+        "BER": 0.580625
+      }
+    },
+    {
+      "sampling": "420",
+      "q": 70,
+      "method": "E2",
+      "area": "pooled",
+      "sources": 200,
+      "n": 400,
+      "blind_phase_correct": 0,
+      "oracle_only_exact": 0,
+      "blind_only_exact": 0,
+      "blind_phase_rate": 0.0,
+      "blind": {
+        "valid": 400,
+        "exact": 0,
+        "ER": 0.0,
+        "bit_errors": 9502,
+        "valid_bits": 19200,
+        "BER": 0.4948958333333333
+      },
+      "oracle": {
+        "valid": 400,
+        "exact": 0,
+        "ER": 0.0,
+        "bit_errors": 11155,
+        "valid_bits": 19200,
+        "BER": 0.5809895833333333
+      }
+    },
+    {
+      "sampling": "444",
+      "q": 90,
+      "method": "E1",
+      "area": 0.8,
+      "sources": 200,
+      "n": 200,
+      "blind_phase_correct": 194,
+      "oracle_only_exact": 0,
+      "blind_only_exact": 0,
+      "blind_phase_rate": 0.97,
+      "blind": {
+        "valid": 200,
+        "exact": 64,
+        "ER": 0.32,
+        "bit_errors": 1448,
+        "valid_bits": 9600,
+        "BER": 0.15083333333333335
+      },
+      "oracle": {
+        "valid": 200,
+        "exact": 64,
+        "ER": 0.32,
+        "bit_errors": 1448,
+        "valid_bits": 9600,
+        "BER": 0.15083333333333335
+      }
+    },
+    {
+      "sampling": "444",
+      "q": 90,
+      "method": "E1",
+      "area": 0.5,
+      "sources": 200,
+      "n": 200,
+      "blind_phase_correct": 193,
+      "oracle_only_exact": 0,
+      "blind_only_exact": 0,
+      "blind_phase_rate": 0.965,
+      "blind": {
+        "valid": 200,
+        "exact": 42,
+        "ER": 0.21,
+        "bit_errors": 1532,
+        "valid_bits": 9600,
+        "BER": 0.15958333333333333
+      },
+      "oracle": {
+        "valid": 200,
+        "exact": 42,
+        "ER": 0.21,
+        "bit_errors": 1529,
+        "valid_bits": 9600,
+        "BER": 0.15927083333333333
+      }
+    },
+    {
+      "sampling": "444",
+      "q": 90,
+      "method": "E1",
+      "area": "pooled",
+      "sources": 200,
+      "n": 400,
+      "blind_phase_correct": 387,
+      "oracle_only_exact": 0,
+      "blind_only_exact": 0,
+      "blind_phase_rate": 0.9675,
+      "blind": {
+        "valid": 400,
+        "exact": 106,
+        "ER": 0.265,
+        "bit_errors": 2980,
+        "valid_bits": 19200,
+        "BER": 0.15520833333333334
+      },
+      "oracle": {
+        "valid": 400,
+        "exact": 106,
+        "ER": 0.265,
+        "bit_errors": 2977,
+        "valid_bits": 19200,
+        "BER": 0.15505208333333334
+      }
+    },
+    {
+      "sampling": "444",
+      "q": 90,
+      "method": "E2",
+      "area": 0.8,
+      "sources": 200,
+      "n": 200,
+      "blind_phase_correct": 171,
+      "oracle_only_exact": 1,
+      "blind_only_exact": 0,
+      "blind_phase_rate": 0.855,
+      "blind": {
+        "valid": 200,
+        "exact": 110,
+        "ER": 0.55,
+        "bit_errors": 1177,
+        "valid_bits": 9600,
+        "BER": 0.12260416666666667
+      },
+      "oracle": {
+        "valid": 200,
+        "exact": 111,
+        "ER": 0.555,
+        "bit_errors": 944,
+        "valid_bits": 9600,
+        "BER": 0.09833333333333333
+      }
+    },
+    {
+      "sampling": "444",
+      "q": 90,
+      "method": "E2",
+      "area": 0.5,
+      "sources": 200,
+      "n": 200,
+      "blind_phase_correct": 176,
+      "oracle_only_exact": 0,
+      "blind_only_exact": 0,
+      "blind_phase_rate": 0.88,
+      "blind": {
+        "valid": 200,
+        "exact": 97,
+        "ER": 0.485,
+        "bit_errors": 1007,
+        "valid_bits": 9600,
+        "BER": 0.10489583333333333
+      },
+      "oracle": {
+        "valid": 200,
+        "exact": 97,
+        "ER": 0.485,
+        "bit_errors": 873,
+        "valid_bits": 9600,
+        "BER": 0.0909375
+      }
+    },
+    {
+      "sampling": "444",
+      "q": 90,
+      "method": "E2",
+      "area": "pooled",
+      "sources": 200,
+      "n": 400,
+      "blind_phase_correct": 347,
+      "oracle_only_exact": 1,
+      "blind_only_exact": 0,
+      "blind_phase_rate": 0.8675,
+      "blind": {
+        "valid": 400,
+        "exact": 207,
+        "ER": 0.5175,
+        "bit_errors": 2184,
+        "valid_bits": 19200,
+        "BER": 0.11375
+      },
+      "oracle": {
+        "valid": 400,
+        "exact": 208,
+        "ER": 0.52,
+        "bit_errors": 1817,
+        "valid_bits": 19200,
+        "BER": 0.09463541666666667
+      }
+    },
+    {
+      "sampling": "444",
+      "q": 70,
+      "method": "E1",
+      "area": 0.8,
+      "sources": 200,
+      "n": 200,
+      "blind_phase_correct": 143,
+      "oracle_only_exact": 0,
+      "blind_only_exact": 0,
+      "blind_phase_rate": 0.715,
+      "blind": {
+        "valid": 200,
+        "exact": 2,
+        "ER": 0.01,
+        "bit_errors": 2724,
+        "valid_bits": 9600,
+        "BER": 0.28375
+      },
+      "oracle": {
+        "valid": 200,
+        "exact": 2,
+        "ER": 0.01,
+        "bit_errors": 2645,
+        "valid_bits": 9600,
+        "BER": 0.2755208333333333
+      }
+    },
+    {
+      "sampling": "444",
+      "q": 70,
+      "method": "E1",
+      "area": 0.5,
+      "sources": 200,
+      "n": 200,
+      "blind_phase_correct": 119,
+      "oracle_only_exact": 0,
+      "blind_only_exact": 0,
+      "blind_phase_rate": 0.595,
+      "blind": {
+        "valid": 200,
+        "exact": 2,
+        "ER": 0.01,
+        "bit_errors": 2993,
+        "valid_bits": 9600,
+        "BER": 0.31177083333333333
+      },
+      "oracle": {
+        "valid": 200,
+        "exact": 2,
+        "ER": 0.01,
+        "bit_errors": 2747,
+        "valid_bits": 9600,
+        "BER": 0.2861458333333333
+      }
+    },
+    {
+      "sampling": "444",
+      "q": 70,
+      "method": "E1",
+      "area": "pooled",
+      "sources": 200,
+      "n": 400,
+      "blind_phase_correct": 262,
+      "oracle_only_exact": 0,
+      "blind_only_exact": 0,
+      "blind_phase_rate": 0.655,
+      "blind": {
+        "valid": 400,
+        "exact": 4,
+        "ER": 0.01,
+        "bit_errors": 5717,
+        "valid_bits": 19200,
+        "BER": 0.2977604166666667
+      },
+      "oracle": {
+        "valid": 400,
+        "exact": 4,
+        "ER": 0.01,
+        "bit_errors": 5392,
+        "valid_bits": 19200,
+        "BER": 0.2808333333333333
+      }
+    },
+    {
+      "sampling": "444",
+      "q": 70,
+      "method": "E2",
+      "area": 0.8,
+      "sources": 200,
+      "n": 200,
+      "blind_phase_correct": 0,
+      "oracle_only_exact": 0,
+      "blind_only_exact": 0,
+      "blind_phase_rate": 0.0,
+      "blind": {
+        "valid": 200,
+        "exact": 0,
+        "ER": 0.0,
+        "bit_errors": 4686,
+        "valid_bits": 9600,
+        "BER": 0.488125
+      },
+      "oracle": {
+        "valid": 200,
+        "exact": 0,
+        "ER": 0.0,
+        "bit_errors": 6268,
+        "valid_bits": 9600,
+        "BER": 0.6529166666666667
+      }
+    },
+    {
+      "sampling": "444",
+      "q": 70,
+      "method": "E2",
+      "area": 0.5,
+      "sources": 200,
+      "n": 200,
+      "blind_phase_correct": 2,
+      "oracle_only_exact": 0,
+      "blind_only_exact": 0,
+      "blind_phase_rate": 0.01,
+      "blind": {
+        "valid": 200,
+        "exact": 0,
+        "ER": 0.0,
+        "bit_errors": 4772,
+        "valid_bits": 9600,
+        "BER": 0.4970833333333333
+      },
+      "oracle": {
+        "valid": 200,
+        "exact": 0,
+        "ER": 0.0,
+        "bit_errors": 6282,
+        "valid_bits": 9600,
+        "BER": 0.654375
+      }
+    },
+    {
+      "sampling": "444",
+      "q": 70,
+      "method": "E2",
+      "area": "pooled",
+      "sources": 200,
+      "n": 400,
+      "blind_phase_correct": 2,
+      "oracle_only_exact": 0,
+      "blind_only_exact": 0,
+      "blind_phase_rate": 0.005,
+      "blind": {
+        "valid": 400,
+        "exact": 0,
+        "ER": 0.0,
+        "bit_errors": 9458,
+        "valid_bits": 19200,
+        "BER": 0.4926041666666667
+      },
+      "oracle": {
+        "valid": 400,
+        "exact": 0,
+        "ER": 0.0,
+        "bit_errors": 12550,
+        "valid_bits": 19200,
+        "BER": 0.6536458333333334
+      }
+    }
+  ]
+}

@@ -52,12 +52,15 @@ The raw image hashes, pixel hashes, source IDs, message assignments, predicted
 bits, quality measurements, and inferential quantities are not changed by this
 path transformation. We copied source snapshots unchanged and checked them
 against the experiment lock. `python tools/verify_release.py` verifies release integrity
-and recomputes H-Q from the uploaded bits and measurements.
+and recomputes H-Q from the released bits and measurements. It also checks the
+[revision evidence](revision/README.md) for the added alignment, recovery,
+benchmark, JPEG, capacity, and perturbation results.
 
 ## Rights and limits
 
-Original and marked images, original prompts, IEEE template assets, and private
-machine credentials are excluded. Respect the original providers' licenses,
+Image collections, standalone marked images, prompts, IEEE template assets,
+and private machine credentials are excluded. The README shows two attributed
+manuscript examples. Respect the original providers' licenses,
 individual COCO image rights, dataset content warnings, and attribution terms.
 No blanket redistribution license is claimed. The authors' numerical data and
 code currently have no selected public reuse license; see `../LICENSE_STATUS.md`.

@@ -1,0 +1,57 @@
+{
+  "setting": "Protocol E, E2, Delta=36, eta=2, uncropped PNG, payload and pilot blocks",
+  "versions": {
+    "python": "3.13.3",
+    "opencv": "5.0.0",
+    "numpy": "2.4.6",
+    "pywavelets": "1.8.0"
+  },
+  "verified_source_and_trace_hash_pairs": 600,
+  "verified_full_image_trace_fields_per_source": 9,
+  "epsilon": "Maximum absolute coefficient difference over 15 eligible positions between the intended projected and reanalyzed LL vectors.",
+  "uniform": "epsilon + tolerance < min(eta/2, Delta/4)",
+  "realized": "epsilon + tolerance < min((q2-u)/2, Delta/4)",
+  "boundary_tolerance": 1e-09,
+  "half_unit_cross_check": "Exact agreement for both pass masks after rounding epsilon and realized gap to the nearest half unit.",
+  "hard_bit_errors": "Errors in the single bit at each received maximum before voting, including pilots.",
+  "pooled_counts": {
+    "blocks": 1886009,
+    "reselected": 711,
+    "hard_bit_errors": 37009,
+    "uniform_pass": 700577,
+    "realized_pass": 1794793,
+    "uniform_reselected": 0,
+    "uniform_hard_bit_errors": 0,
+    "realized_reselected": 0,
+    "realized_hard_bit_errors": 0
+  },
+  "pooled_percentage": {
+    "reselected": 0.03769865361193928,
+    "hard_bit_errors": 1.962291802425121,
+    "uniform_pass": 37.1460051357125,
+    "realized_pass": 95.16354375827474,
+    "uniform_reselected": 0.0,
+    "uniform_hard_bit_errors": 0.0,
+    "realized_reselected": 0.0,
+    "realized_hard_bit_errors": 0.0
+  },
+  "mean_source_percentage": {
+    "reselected": 0.037376045892627656,
+    "hard_bit_errors": 2.0159730723985008,
+    "uniform_pass": 37.21193044358456,
+    "realized_pass": 95.08640621829763,
+    "uniform_reselected": 0.0,
+    "uniform_hard_bit_errors": 0.0,
+    "realized_reselected": 0.0,
+    "realized_hard_bit_errors": 0.0
+  },
+  "pooled_epsilon_quantiles": {
+    "median": 0.9999999999999432,
+    "P90": 1.9999999999999716,
+    "P95": 4.999999999999943,
+    "P99": 17.999999999999943,
+    "max": 40.5
+  },
+  "largest_observed_projection_change_float64": 37.999999999999986,
+  "smallest_realized_gap": 2.0
+}

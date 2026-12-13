@@ -1,0 +1,84 @@
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{tgheros,tgcursor,graphicx,amsmath}
+\usepackage{tikz}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{ink}{HTML}{152F44}
+\definecolor{quiet}{HTML}{364D5B}
+\definecolor{rulegray}{HTML}{91A7B1}
+\definecolor{bad}{HTML}{A5350F}
+\definecolor{good}{HTML}{006756}
+\definecolor{tablefill}{HTML}{EEF3F6}
+\input{verified.tex}
+
+% A 57-mm printed width maps one pixel to 57/512 mm on every image.
+% TikZ crops the stored PNG at display time, leaving the image file intact.
+\pgfmathsetmacro{\px}{57/512}
+\pgfmathsetmacro{\cw}{\CropWidth*\px}
+\pgfmathsetmacro{\ch}{\CropHeight*\px}
+\pgfmathsetmacro{\dx}{\CropLeft*\px}
+\pgfmathsetmacro{\dy}{\CropTop*\px}
+\newcommand{\fullimage}[2]{%
+  \node[anchor=north west,inner sep=0pt] at (#1,5.5)
+    {\includegraphics[width=57mm]{#2}};}
+\newcommand{\cropimage}[2]{%
+  \begin{scope}[shift={(#1,46)}]
+    \clip (0,0) rectangle (\cw,\ch);
+    \node[anchor=north west,inner sep=0pt] at (-\dx,-\dy)
+      {\includegraphics[width=57mm]{#2}};
+  \end{scope}}
+\newcommand{\bits}[2]{\texttt{10\textcolor{#1}{\bfseries\underline{#2}}1}}
+\newcommand{\word}[2]{\texttt{83A9\,\textcolor{#1}{\bfseries\underline{#2}}BB4\,1003}}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=-1mm,
+  every node/.style={inner sep=0pt,outer sep=0pt,anchor=west,text=ink,font=\fontsize{8.6}{10}\selectfont},
+  heading/.style={font=\bfseries\fontsize{9.4}{11}\selectfont},
+  sub/.style={font=\fontsize{8.7}{10}\selectfont,text=quiet},
+  head/.style={font=\bfseries\fontsize{8.2}{9.6}\selectfont,text=quiet},
+  code/.style={font=\fontsize{9.6}{11.2}\selectfont},
+  side/.style={sub,anchor=east}]
+\path[use as bounding box] (0,0) rectangle (180,73);
+\node[heading] at (0,2.3) {(a) Cover};
+\node[side] at (57,2.3) {$512\times256$ pixels};
+\node[heading] at (61.5,2.3) {(b) E1 embedding};
+\node[side] at (118.5,2.3) {$\Delta=36$};
+\node[heading] at (123,2.3) {(c) E2 embedding};
+\node[side] at (180,2.3) {$\Delta=16$};
+\fullimage{0}{\CoverFile}
+\fullimage{61.5}{\NearestFile}
+\fullimage{123}{\StableFile}
+% The outline exists only on the displayed cover.
+\draw[black!85,line width=1.65pt] (\dx,5.5+\dy) rectangle (\dx+\cw,5.5+\dy+\ch);
+\draw[white,line width=.95pt] (\dx,5.5+\dy) rectangle (\dx+\cw,5.5+\dy+\ch);
+\draw[rulegray,line width=.42pt] (0,37) -- (180,37);
+\node[heading] at (0,41.4) {(d) E1 crop};
+\node[heading] at (44.75,41.4) {(e) E2 crop};
+\node[side] at (\cw,41.4) {$362\times181$};
+\node[side] at (44.75+\cw,41.4) {$362\times181$};
+\cropimage{0}{\NearestFile}
+\cropimage{44.75}{\StableFile}
+\node[sub,anchor=center] at (42.5,70.1)
+  {Both phase estimates equal $(11,24)$ pixels modulo 64.};
+\draw[rulegray,line width=.42pt] (88.1,39.6) -- (88.1,72);
+\node[heading] at (91.5,41.4) {(f) Blind recovery of the 48-bit message};
+\fill[tablefill] (91.5,45.3) rectangle (180,50.9);
+\node[head] at (93,48.1) {Message};
+\node[head] at (113.5,48.1) {Hexadecimal};
+\node[head] at (145,48.1) {Bits 17--20};
+\node[head] at (165.7,48.1) {Errors};
+\node at (93,54.6) {Embedded};
+\node[code] at (113.5,54.6) {\word{ink}{9}};
+\node[code] at (148.2,54.6) {\bits{ink}{0}};
+\node[anchor=center] at (170.1,54.6) {---};
+\draw[rulegray,line width=.38pt] (91.5,58.1) -- (180,58.1);
+\node at (93,61.6) {E1D0};
+\node[code] at (113.5,61.6) {\word{bad}{B}};
+\node[code] at (148.2,61.6) {\bits{bad}{1}};
+\node[anchor=center,text=bad,font=\bfseries\fontsize{9.3}{11}\selectfont] at (170.1,61.6) {1};
+\node at (93,68.3) {E2D0};
+\node[code] at (113.5,68.3) {\word{good}{9}};
+\node[code] at (148.2,68.3) {\bits{good}{0}};
+\node[anchor=center,text=good,font=\bfseries\fontsize{9.3}{11}\selectfont] at (170.1,68.3) {0};
+\draw[ink,line width=.55pt] (91.5,71.8) -- (180,71.8);
+\end{tikzpicture}
+\end{document}

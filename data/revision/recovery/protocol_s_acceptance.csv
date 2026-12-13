@@ -1,0 +1,3 @@
+method,TP,FN,FP,TN
+raster,600,0,2,598
+tile_search,600,0,6,594

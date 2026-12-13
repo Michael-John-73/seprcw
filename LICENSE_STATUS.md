@@ -8,7 +8,6 @@ law. We have not licensed our original contributions under MIT.
 Third-party material retains its own terms. See
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-Original COCO and DiffusionDB images are **not** included in this repository.
-Dataset identifiers, checksums, numerical measurements, and acquisition tools
-are provided instead. Obtain the images from the original providers and observe
-their current licenses, attribution requirements, and usage restrictions.
+The manuscript figure panels contain two attributed examples from COCO and
+DiffusionDB. The datasets are accessed separately. Use the released identifiers,
+checksums, and acquisition tools, and follow the providers' current terms.

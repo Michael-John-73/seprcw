@@ -1,0 +1,224 @@
+{
+  "methods": {
+    "dwtDct": {
+      "psnr_db": 37.898392667117704,
+      "ssim": 0.9656954093960509,
+      "uncropped": {
+        "n": 848,
+        "exact": 407,
+        "ER_pct": 47.99528301886792,
+        "no_output": 0,
+        "errors": 4943,
+        "bits": 40704,
+        "BER_given_output_pct": 12.14376965408805
+      },
+      "area_0.8": {
+        "n": 848,
+        "exact": 0,
+        "ER_pct": 0.0,
+        "no_output": 0,
+        "errors": 20172,
+        "bits": 40704,
+        "BER_given_output_pct": 49.55778301886792
+      },
+      "area_0.5": {
+        "n": 848,
+        "exact": 0,
+        "ER_pct": 0.0,
+        "no_output": 36,
+        "errors": 19346,
+        "bits": 38976,
+        "BER_given_output_pct": 49.635673234811165
+      },
+      "primary": {
+        "n": 1696,
+        "exact": 0,
+        "ER_pct": 0.0,
+        "no_output": 36,
+        "errors": 39518,
+        "bits": 79680,
+        "BER_given_output_pct": 49.59588353413655
+      },
+      "common": {
+        "n": 1660,
+        "exact": 0,
+        "ER_pct": 0.0,
+        "no_output": 0,
+        "errors": 39518,
+        "bits": 79680,
+        "BER_given_output_pct": 49.59588353413655
+      }
+    },
+    "dwtDctSvd": {
+      "psnr_db": 37.908631348639894,
+      "ssim": 0.9741373501328682,
+      "uncropped": {
+        "n": 848,
+        "exact": 845,
+        "ER_pct": 99.64622641509433,
+        "no_output": 0,
+        "errors": 19,
+        "bits": 40704,
+        "BER_given_output_pct": 0.046678459119496855
+      },
+      "area_0.8": {
+        "n": 848,
+        "exact": 0,
+        "ER_pct": 0.0,
+        "no_output": 0,
+        "errors": 19851,
+        "bits": 40704,
+        "BER_given_output_pct": 48.76916273584906
+      },
+      "area_0.5": {
+        "n": 848,
+        "exact": 0,
+        "ER_pct": 0.0,
+        "no_output": 36,
+        "errors": 19001,
+        "bits": 38976,
+        "BER_given_output_pct": 48.750513136289
+      },
+      "primary": {
+        "n": 1696,
+        "exact": 0,
+        "ER_pct": 0.0,
+        "no_output": 36,
+        "errors": 38852,
+        "bits": 79680,
+        "BER_given_output_pct": 48.76004016064257
+      },
+      "common": {
+        "n": 1660,
+        "exact": 0,
+        "ER_pct": 0.0,
+        "no_output": 0,
+        "errors": 38852,
+        "bits": 79680,
+        "BER_given_output_pct": 48.76004016064257
+      }
+    },
+    "E1D0": {
+      "psnr_db": 38.97502584042422,
+      "ssim": 0.9732387813692327,
+      "uncropped": {
+        "n": 848,
+        "exact": 537,
+        "ER_pct": 63.325471698113205,
+        "no_output": 0,
+        "errors": 4039,
+        "bits": 40704,
+        "BER_given_output_pct": 9.922857704402515
+      },
+      "area_0.8": {
+        "n": 848,
+        "exact": 520,
+        "ER_pct": 61.320754716981135,
+        "no_output": 0,
+        "errors": 4109,
+        "bits": 40704,
+        "BER_given_output_pct": 10.094830974842766
+      },
+      "area_0.5": {
+        "n": 848,
+        "exact": 437,
+        "ER_pct": 51.533018867924525,
+        "no_output": 0,
+        "errors": 4361,
+        "bits": 40704,
+        "BER_given_output_pct": 10.713934748427674
+      },
+      "primary": {
+        "n": 1696,
+        "exact": 957,
+        "ER_pct": 56.426886792452834,
+        "no_output": 0,
+        "errors": 8470,
+        "bits": 81408,
+        "BER_given_output_pct": 10.40438286163522
+      },
+      "common": {
+        "n": 1660,
+        "exact": 945,
+        "ER_pct": 56.9277108433735,
+        "no_output": 0,
+        "errors": 8259,
+        "bits": 79680,
+        "BER_given_output_pct": 10.365210843373495
+      }
+    },
+    "E2D0": {
+      "psnr_db": 39.102812802786445,
+      "ssim": 0.9736451596539344,
+      "uncropped": {
+        "n": 848,
+        "exact": 841,
+        "ER_pct": 99.1745283018868,
+        "no_output": 0,
+        "errors": 89,
+        "bits": 40704,
+        "BER_given_output_pct": 0.21865172955974843
+      },
+      "area_0.8": {
+        "n": 848,
+        "exact": 842,
+        "ER_pct": 99.29245283018868,
+        "no_output": 0,
+        "errors": 59,
+        "bits": 40704,
+        "BER_given_output_pct": 0.1449488993710692
+      },
+      "area_0.5": {
+        "n": 848,
+        "exact": 844,
+        "ER_pct": 99.52830188679245,
+        "no_output": 0,
+        "errors": 36,
+        "bits": 40704,
+        "BER_given_output_pct": 0.08844339622641509
+      },
+      "primary": {
+        "n": 1696,
+        "exact": 1686,
+        "ER_pct": 99.41037735849056,
+        "no_output": 0,
+        "errors": 95,
+        "bits": 81408,
+        "BER_given_output_pct": 0.11669614779874214
+      },
+      "common": {
+        "n": 1660,
+        "exact": 1651,
+        "ER_pct": 99.4578313253012,
+        "no_output": 0,
+        "errors": 92,
+        "bits": 79680,
+        "BER_given_output_pct": 0.11546184738955824
+      }
+    }
+  },
+  "E2D0_minus_comparator": {
+    "dwtDct": {
+      "gain_pp": 99.41037735849056,
+      "low_pp": 98.87971698113208,
+      "high_pp": 99.82311320754718
+    },
+    "dwtDctSvd": {
+      "gain_pp": 99.41037735849056,
+      "low_pp": 98.87971698113208,
+      "high_pp": 99.82311320754718
+    },
+    "E1D0": {
+      "gain_pp": 42.98349056603774,
+      "low_pp": 39.97641509433962,
+      "high_pp": 45.990566037735846
+    }
+  },
+  "bootstrap": "Exploratory nominal 95% paired source percentile intervals, stratified by domain, 10000 draws, seed 20261026, unadjusted",
+  "files_sha256": {
+    "rows.jsonl": "f8a8d5b720545e1d1c12997e1abd1019f60be8f930e5e947edee14062194b562",
+    "uncropped.jsonl": "ddb3628b05ddbeb3e9f0877a9267317aa74ab233027fb75806e80ea2b2091e92",
+    "design.json": "a1d843887838865cf19af811a5ba290dcf5e4cb3cb88e8d0aa22bc48dd1b60f7",
+    "control_design.json": "7d20ae2fd910a37bdae2ed8817e65995f3235f20ed39d5764cdbc9290e89050d"
+  }
+}

@@ -1,0 +1,5 @@
+method,embedding_psnr_db,tampered_area_fraction,restoration_psnr_db,doi,note
+AuSR1,45.57,0.50,27.64,10.1016/j.jksuci.2022.02.009,
+AuSR2,45.91,0.10,38.11,10.1016/j.compeleceng.2022.108207,
+AuSR3,46.20,0.10,39.10,10.1016/j.jksuci.2023.101755,USC-SIPI restoration
+AuSR4,46.22,0.10,40.04,10.1016/j.jfranklin.2026.108754,

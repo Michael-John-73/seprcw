@@ -1,10 +1,11 @@
-"""Verify the released file inventory and recount the H-Q result without images."""
+"""Verify released files, the H-Q result, and manuscript revision records."""
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
 from pathlib import Path
+import subprocess
 import sys
 
 import numpy as np
@@ -78,6 +79,17 @@ def recount(root=ROOT):
     return {"sources": len(values), "effect": effect, "quality": quality, "verdict": verdict}
 
 
+def verify_revision(root=ROOT):
+    checks = (
+        ("recount_recovery.py",),
+        ("recount_diagnostics.py",),
+        ("check_raster_oracle.py", "--recount"),
+        ("analyze_external.py", "--verify"),
+    )
+    for script, *flags in checks:
+        subprocess.run([sys.executable, str(root / "tools" / "revision" / script), *flags], check=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "outputs" / "verification.json")
@@ -85,11 +97,12 @@ def main():
     print("[START] Verify released data; no images, training, or new outcome selection", flush=True)
     count = verify_inventory()
     result = recount()
+    verify_revision()
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps({"verified_files": count, **result}, indent=2), encoding="utf-8")
     print(json.dumps({"verified_files": count, "verdict": result["verdict"],
                       "effect": result["effect"]}, indent=2), flush=True)
-    print("[END] Release integrity and H-Q recount passed", flush=True)
+    print("[END] Release integrity, H-Q recount, and revision checks passed", flush=True)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,49 @@
+{
+  "design": "Descriptive post hoc comparison on the 848 H-Q sources",
+  "software": {
+    "Python": "3.13.3",
+    "OpenCV": "5.0.0",
+    "PyWavelets": "1.8.0",
+    "numpy": "2.4.6",
+    "scikit-image": "0.26.0",
+    "invisible-watermark": "0.2.0"
+  },
+  "library_files_sha256": {
+    "watermark.py": "c7e82535f85c421c23371b71ee5fda815ad5deb32ab09b6feef70f2b006dd1aa",
+    "maxDct.py": "b7f024cd525b793116f6b7ae461ddcb12be0c6004e2ada8a32c7f8fdae398cc3",
+    "dwtDctSvd.py": "221c856e83516892e9217b99e1851097726d8a4a1fc2020c1c8de5d8a03a46d7"
+  },
+  "default_settings": {
+    "dwtDct": {
+      "scales": [
+        0,
+        36,
+        36
+      ],
+      "block": 4
+    },
+    "dwtDctSvd": {
+      "scales": [
+        0,
+        36,
+        0
+      ],
+      "block": 4
+    }
+  },
+  "primary_areas": [
+    0.8,
+    0.5
+  ],
+  "control_area": 1.0,
+  "payload_bits": 48,
+  "native_minimum_pixels": 65536,
+  "guard_outcome": "failed ER and missing bits",
+  "inputs_sha256": {
+    "rows.json": "a2587915f7bacae5891d5eef8b5e944d32bcd93be96074a5a2aab2eb747b5d80",
+    "cohort.json": "8f1ef9873f1809737194b8b62bfddc70b06c64c710cedbd2465937874534d140",
+    "quality.json": "01c8e196053ab40907faf278cc833ada5befff48914cb1889a12bff305498144",
+    "messages.json": "8c12a9c5854163a7cab7c17c34c7051e30c955533ebfd4055669c014c886cc43"
+  },
+  "runner_sha256": "53ebc19331e1e416fc0ab6c8ba693e0020fd2d7271c753a66b97db0d2af5b9f2"
+}

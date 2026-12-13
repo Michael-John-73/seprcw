@@ -1,0 +1,42 @@
+{
+  "scope": "Protocol E marked E2D0. Counts at true alignment. ER from stored blind decodes.",
+  "archive_sha256": "056e1c7ca2925d4f69ec60d45a742f1a0f72041c0cc6eb9155ea3003021abd93",
+  "areas": {
+    "1": {
+      "sources": 600,
+      "shortest": 213,
+      "min_over_crops_and_bits": 20,
+      "median_of_min_per_bit": 40.0,
+      "exact": 596,
+      "below_128_n": 0,
+      "below_128_exact": 0
+    },
+    "0.8": {
+      "sources": 600,
+      "shortest": 191,
+      "min_over_crops_and_bits": 12,
+      "median_of_min_per_bit": 35.0,
+      "exact": 597,
+      "below_128_n": 0,
+      "below_128_exact": 0
+    },
+    "0.5": {
+      "sources": 600,
+      "shortest": 151,
+      "min_over_crops_and_bits": 6,
+      "median_of_min_per_bit": 20.0,
+      "exact": 594,
+      "below_128_n": 0,
+      "below_128_exact": 0
+    },
+    "0.25": {
+      "sources": 600,
+      "shortest": 106,
+      "min_over_crops_and_bits": 2,
+      "median_of_min_per_bit": 6.0,
+      "exact": 588,
+      "below_128_n": 3,
+      "below_128_exact": 2
+    }
+  }
+}
